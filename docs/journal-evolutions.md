@@ -25,3 +25,20 @@ Dépôt [Martin-PB/passerelle-Git-Pijul](https://github.com/Martin-PB/passerelle
 **Date : 24/10/2026. Statut : actif.**
 
 Reprise du modèle de [nixos-secops-admin-agent](https://github.com/Martin-PB/nixos-secops-admin-agent) : jamais de push direct sur `main`, PR = unité de travail et de mémoire (sections imposées), trailers `Agent` / `Relu-par-humain`, une PR = un sujet (correctifs dans la même branche, jamais de `-v2`), relecture et fusion par l'humain uniquement, travail parallèle par périmètre déclaré, réservation atomique des identifiants `P.xx` par verrou de ref Git, backlog vivant dans `docs/backlog.md` avec convention de maintenance inscrite en en-tête. La frontière opérateur de la passerelle (P.3) est un sous-produit du même principe : la gouvernance ne tague pas les producteurs, elle exige des artefacts vérifiables.
+
+### P.5 — Matrice comparative des VCS et performances agent-scale
+
+**Date : 13/12/2026. Statut : étude documentaire ; benchmarks comparatifs à exécuter.**
+
+L'étude `docs/matrice-comparaison-vcs.md` compare fonctionnellement Git, Pijul, Scion (Anthropic), Sapling/Mononoke/EdenFS, Google Piper, Mercurial, Jujutsu, Darcs, Perforce Helix Core et Unity Version Control. Elle rassemble les benchmarks publics disponibles, leur contexte matériel et méthodologique, les limites de comparabilité, une architecture cible préservant les patches Pijul comme source de vérité et un programme reproductible de benchmark.
+
+Conclusions structurantes :
+- La commutation mathématique et l'identité des patches sont le différenciateur conceptuel de Pijul ; elles ne démontrent pas un débit industriel supérieur.
+- Scion et Sapling/Mononoke montrent que les principaux leviers d'échelle résident dans l'API serveur, les données adressées par contenu, les caches hiérarchisés, les index dérivés et les workspaces partiels/virtuels.
+- Les résultats Anthropic (200x d'empreinte CPU/mémoire, checkout environ 100x plus rapide, cache >99 %, gain de capacité CPU CI de 25 %) sont des mesures internes non publiées sous forme de protocole reproductible.
+- Les mesures Pijul publiques détaillées datent de 2022 : import Git de Vim (15 138 commits), Ruby (70 859), CPython (52 664, arrêté) ; elles identifient notamment des coûts de recalcul lors des changements de channel. Le benchmark Sanakirja contre LMDB concerne une base clé-valeur, pas le VCS complet.
+- Aucune preuve publique identifiée ne permet de conclure que Pijul actuel égale Scion ou Sapling sur les monorepos de plusieurs millions de fichiers.
+- La stratégie proposée est de préserver le graphe natif de patches et d'ajouter progressivement API, derived data, cache et workspace virtuel, après audit et mesures.
+
+Les sources et les chiffres sont qualifiés selon leur provenance. Les implémentations tierces nommées Scion ne sont pas attribuées à Anthropic. Le plan de mesure publiera les cas où Pijul est moins performant, ainsi que les résultats positifs.
+

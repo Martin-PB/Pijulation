@@ -37,6 +37,7 @@
 | 3.3 Protection de branche `main` : PR obligatoire, 1 approbation, pas de force-push | 🧑 | P0 | rien | À faire (réglage GitHub, geste opérateur) |
 | 3.4 Guide « Pijul for agentic SDLC » : mapping intent.md→spec.md→plan.md→diff sur patchs | 🤖 | P3 | 1.3 | En cours (branche `mp-guide-sdlc`, guide rédigé le 24/10/2026, PR ouverte ; relecture humaine attendue) |
 | 3.5 Veille upstream : releases Pijul/Nest, roadmap publique, Forgejo (fédération Phase 4) | 🤖 | P3 | rien | Continu |
+| 3.6 Matrice comparative VCS, architectures monorepo et benchmarks reproductibles | 🤖 | P0 | rien | Étude réalisée dans [PR #10](https://github.com/Martin-PB/Pijulation/pull/10) (13/12/2026) : matrice fonctionnelle, données de performance sourcées, limites méthodologiques et programme de benchmark Pijul. Les mesures comparatives Pijul/Git restent à exécuter. |
 
 ## 4. Upstream (⚙️) — suivi, hors de notre contrôle
 
