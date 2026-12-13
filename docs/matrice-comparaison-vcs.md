@@ -48,6 +48,23 @@ La comparaison est fonctionnelle et architecturale. Elle ne constitue pas un cla
 | Maturité et écosystème | Très élevé | Plus faible, 1.0 beta documentée | Interne, non distribuée au public | Élevée chez Meta, OSS partiel | Interne à Google | Élevé | Croissant | Faible/niche | Élevé entreprise | Élevé jeu/industrie |
 | Open source | Oui (GPL-2.0-or-later) | Oui (GPL-2.0-or-later) | Non publié par Anthropic | Oui, mais export incomplet de certaines briques | Non | Oui (GPL-2.0-or-later) | Oui (Apache-2.0) | Non | Client/outillage selon composants ; service commercial | Non, produit commercial |
 
+### Complément : Fossil, Subversion et Git LFS
+
+Ces outils ne sont pas tous des concurrents directs de Pijul, mais ils couvrent des besoins importants de gestion de versions.
+
+| Capacité | Fossil SCM | Apache Subversion (SVN) | Git LFS |
+|---|---|---|---|
+| Modèle | DVCS intégré : dépôts SQLite, historique, tickets, wiki et interface web | VCS centralisé à révisions globales | Extension de Git pour externaliser les gros objets |
+| Travail hors connexion | Oui, clone local | Limité : travail sur working copy, opérations serveur pour l'historique et commit | Oui pour les opérations locales, objets LFS distants selon disponibilité |
+| Branches / merges | Branches et merges | Branches par copie de chemins, merges suivis | Hérite de Git |
+| Gros binaires | Stockage versionné intégré, sans verrouillage spécialisé comparable à Perforce | Binaire versionné, locking possible via mécanismes SVN | Objet lourd stocké dans un serveur LFS, pointeur dans Git |
+| Checkout partiel / virtuel | Pas d'équivalent à EdenFS documenté | Sparse checkout via depth/paths, pas VFS à la demande natif | Dépend de Git ; téléchargement LFS différé possible |
+| Serveur / API | Serveur intégré et interface web | Serveur central mature | Serveur LFS séparé ou intégré à l'hébergeur |
+| Monorepo agent-scale | Pas de preuve publique d'échelle équivalente à Scion/Piper | Pas la cible d'architecture agent-scale | Ne résout pas à lui seul les coûts de l'historique Git |
+| Licence | Domaine public (SQLite) / BSD-like selon composants et version ; vérifier la distribution retenue | Apache-2.0 | MIT pour Git LFS |
+
+SVN reste pertinent pour les organisations qui veulent un serveur central, des permissions par chemin et un workflow simple, mais son modèle de révisions globales ne fournit pas la même autonomie distribuée que Pijul. Fossil propose une suite intégrée remarquable pour les petits et moyens projets, mais aucune preuve publique ne le place dans la catégorie de Scion, Mononoke ou Piper pour les monorepos massifs. Git LFS est une extension de stockage, pas un VCS indépendant ni une solution complète de monorepo.
+
 ### Lecture de la matrice
 
 1. **Pijul est le seul de cette sélection dont le modèle revendique explicitement la commutation mathématique des changements.** C'est un différenciateur de sémantique et de collaboration, pas une preuve de débit supérieur.
